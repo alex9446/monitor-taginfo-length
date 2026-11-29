@@ -24,17 +24,17 @@ def get_description():
     return _bot_get('/getMyDescription', 'description')
 
 
-def _bot_post(endpoint: str, key: str, value: str) -> bool:
-    return post(f'{base}{endpoint}', json={key: value}).ok
+def _bot_post(endpoint: str, json: dict[str, str]) -> bool:
+    return post(f'{base}{endpoint}', json=json).ok
 
 
 def set_description(value: str):
-    _bot_post('/setMyDescription', 'description', value)
+    _bot_post('/setMyDescription', json={'description': value})
 
 
 def broadcast_message(text: str) -> None:
     for chat in chat_ids:
-        post(f'{base}/sendMessage', json={
+        _bot_post('/sendMessage', json={
             'chat_id': chat,
             'text': text,
             'parse_mode': 'MarkdownV2'
