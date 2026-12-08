@@ -1,10 +1,7 @@
 from hash import hash_values
-from heartbeat import send_heartbeat
 from taginfo import get_tag_values
 from telegram import (broadcast_message, escape_markdown_v2, get_description,
                       get_short_description, set_description)
-
-send_heartbeat(start_signal=True)
 
 short_description = get_short_description()
 description = get_description()
@@ -25,5 +22,3 @@ for key, hash in hashed_tags:
     elif hash != saved_tags[key]:
         broadcast_message(f'edited tag: *{escaped_key}*')
         set_description(hashed_tags_raw)
-
-send_heartbeat()
